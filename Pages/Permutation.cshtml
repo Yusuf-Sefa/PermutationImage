@@ -1,0 +1,60 @@
+@page
+@model PermutationModel
+@{
+    ViewData["Title"] = "Permütasyon Resim Şifreleme";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Permütasyon Resim Şifreleme</h1>
+        <a asp-page="/Index" class="btn btn-sm btn-outline-secondary">Ana Sayfa</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="card card-body shadow-sm mb-4">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="SelectedOperation" class="form-label">İşlem</label>
+                <select asp-for="SelectedOperation" class="form-select">
+                    <option value="Encrypt">Şifrele (Encrypt)</option>
+                    <option value="Decrypt">Çöz (Decrypt)</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="PermutationKeyInput" class="form-label">Permütasyon Anahtarı (1 tabanlı, 1–9 eleman)</label>
+                <input asp-for="PermutationKeyInput" type="text" class="form-control" placeholder="Örn: 3,1,4,2" />
+                <div class="form-text">Örneğin 4 elemanlı anahtar için 1–4 arası sayıları birer kez girin (örn. 3,1,4,2).</div>
+                <span asp-validation-for="PermutationKeyInput" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="UploadedImage" class="form-label">PNG Dosyası Seç</label>
+            <input asp-for="UploadedImage" type="file" accept=".png,image/png" class="form-control" />
+            <span asp-validation-for="UploadedImage" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Çalıştır</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.OutputImageBase64))
+    {
+        <div class="card card-body bg-light shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Sonuç Görüntüsü (@Model.OutputFileName)</h2>
+                <a href="@Model.OutputImageBase64" download="@Model.OutputFileName" class="btn btn-sm btn-success">
+                    PNG Olarak İndir
+                </a>
+            </div>
+            <div class="text-center">
+                <img src="@Model.OutputImageBase64" alt="İşlenmiş PNG Görüntüsü" class="img-fluid border rounded" style="max-height: 480px;" />
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
